@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Nikk Chess Engine PRO",
+  "short_name": "Nikk Engine",
+  "version": "5.5.0",
+  "description": "Real-time Stockfish WASM chess analyzer, best-move arrows, eval bar, and auto-play supporting lichess.org and Telegram Web chess.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "offscreen",
+    "debugger"
+  ],
+  "host_permissions": [
+    "https://lichess.org/*",
+    "https://*.lichess.org/*",
+    "https://gamefactory.zone/*",
+    "https://play.chesskhelo.in/*",
+    "https://web.telegram.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Nikk Chess Engine PRO v5.5",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lichess.org/*",
+        "https://*.lichess.org/*",
+        "https://gamefactory.zone/*",
+        "https://play.chesskhelo.in/*",
+        "https://web.telegram.org/*"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle",
+      "js": [
+        "vendor/chess.global.js",
+        "content.js"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  }
+}

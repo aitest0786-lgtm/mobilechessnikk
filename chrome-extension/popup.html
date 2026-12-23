@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikk Chess Engine PRO</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hdr">
+      <div class="brand">
+        <div class="badge">♔</div>
+        <div>
+          <div class="title">NIKK ENGINE <span class="pill">PRO v5.5</span></div>
+          <div class="sub" id="engine-status">Checking Stockfish WASM...</div>
+        </div>
+      </div>
+      <label class="switch" title="Enable/Disable Overlay">
+        <input type="checkbox" id="opt-enabled" checked />
+        <span class="track"></span>
+      </label>
+    </header>
+
+    <section class="card toggles">
+      <div class="toggles-row">
+        <button id="btn-autoplay" class="btn on">⚡ AUTO: ON</button>
+        <button id="btn-arrows" class="btn on">🏹 ARROW: ON</button>
+      </div>
+      <button id="btn-random" class="btn off" title="Randomize delay (1–10s) before each move">🎲 RANDOM MOVE: OFF</button>
+    </section>
+
+    <section class="card controls">
+      <div class="ctrl">
+        <div class="ctrl-top"><span>THINK SPEED</span><span id="val-speed" class="mono">0.90s</span></div>
+        <input type="range" id="opt-speed" min="0.05" max="5.0" step="0.05" value="0.90" />
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>ENGINE ELO</span><span id="val-elo" class="mono">4050 [GOD]</span></div>
+        <input type="range" id="opt-elo" min="1000" max="4050" step="10" value="4050" />
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><span>MAX DEPTH</span><span id="val-depth" class="mono">Max</span></div>
+        <input type="range" id="opt-depth" min="1" max="31" step="1" value="31" />
+      </div>
+    </section>
+
+    <section class="card sides">
+      <button class="side" data-side="w">♔ WHITE</button>
+      <button class="side active" data-side="auto">AUTO</button>
+      <button class="side" data-side="b">♚ BLACK</button>
+    </section>
+
+    <section class="links">
+      <button id="open-lichess" class="link-btn primary">Play on Lichess.org</button>
+      <button id="open-analysis" class="link-btn">Lichess Analysis</button>
+    </section>
+
+    <footer class="ftr">
+      Supports lichess.org, @gamefactorybot &amp; @chesskhellobot
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
